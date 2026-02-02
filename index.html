@@ -3,381 +3,1111 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Franco Mobile Homes | Manus vs ChatGPT Analysis</title>
+    <title>Franco Mobile Homes | AI-Powered Growth Analysis</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #10b981;
+            --accent: #f59e0b;
+            --dark: #0f172a;
+            --dark-light: #1e293b;
+            --gray: #64748b;
+            --light: #f1f5f9;
+            --white: #ffffff;
+            --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gradient-3: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --glass: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+        }
+
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
-            line-height: 1.6;
-            color: #333;
-            background: #f8f9fa;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.7;
+            color: var(--dark);
+            background: var(--white);
+            overflow-x: hidden;
+        }
+
+        /* Utility Classes */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Animation Keyframes */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.05); opacity: 0.8; }
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -1000px 0; }
+            100% { background-position: 1000px 0; }
+        }
+
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .fade-in-left {
+            opacity: 0;
+            transform: translateX(-40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in-left.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .fade-in-right {
+            opacity: 0;
+            transform: translateX(40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in-right.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 20px 0;
+            transition: all 0.3s ease;
+        }
+
+        nav.scrolled {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+            padding: 15px 0;
+        }
+
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--white);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        nav.scrolled .logo {
+            color: var(--dark);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        nav.scrolled .nav-links a {
+            color: var(--dark);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
         }
 
         /* Hero Section */
         .hero {
-            background: linear-gradient(135deg, #1a365d 0%, #2d5a87 100%);
-            color: white;
-            padding: 80px 20px;
+            min-height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: var(--dark);
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 1;
+        }
+
+        .hero-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.4;
+            filter: brightness(0.6);
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.9) 0%, rgba(15, 23, 42, 0.95) 100%);
+            z-index: 2;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 3;
             text-align: center;
+            color: var(--white);
+            max-width: 900px;
+            padding: 0 24px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(10px);
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            margin-bottom: 30px;
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .hero-badge .dot {
+            width: 8px;
+            height: 8px;
+            background: var(--secondary);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
         }
 
         .hero h1 {
-            font-size: 2.8rem;
-            margin-bottom: 20px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
             font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            animation: fadeInUp 0.8s ease 0.2s forwards;
+            opacity: 0;
         }
 
-        .hero .subtitle {
-            font-size: 1.3rem;
-            opacity: 0.9;
+        .hero h1 .highlight {
+            background: var(--gradient-3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.1rem, 2vw, 1.4rem);
+            color: rgba(255, 255, 255, 0.8);
             max-width: 700px;
-            margin: 0 auto 30px;
+            margin: 0 auto 40px;
+            animation: fadeInUp 0.8s ease 0.4s forwards;
+            opacity: 0;
         }
 
-        .hero .meta {
-            font-size: 0.95rem;
-            opacity: 0.8;
+        .hero-cta {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease 0.6s forwards;
+            opacity: 0;
         }
 
-        /* Container */
-        .container {
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 0 20px;
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 32px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 1rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
         }
 
-        /* Section Styles */
-        section {
-            padding: 60px 0;
+        .btn-primary {
+            background: var(--white);
+            color: var(--dark);
         }
 
-        section h2 {
-            font-size: 2rem;
-            color: #1a365d;
-            margin-bottom: 30px;
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--glass);
+            color: var(--white);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-3px);
+        }
+
+        .hero-scroll {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 3;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .hero-scroll a {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            font-size: 0.85rem;
+        }
+
+        .scroll-icon {
+            width: 30px;
+            height: 50px;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            border-radius: 25px;
+            position: relative;
+        }
+
+        .scroll-icon::before {
+            content: '';
+            position: absolute;
+            top: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 6px;
+            height: 10px;
+            background: var(--white);
+            border-radius: 3px;
+            animation: float 1.5s ease-in-out infinite;
+        }
+
+        /* Image Gallery Strip */
+        .image-strip {
+            padding: 80px 0;
+            background: var(--light);
+            overflow: hidden;
+        }
+
+        .image-strip h3 {
             text-align: center;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--gray);
+            margin-bottom: 40px;
         }
 
-        /* Introduction */
+        .image-scroll {
+            display: flex;
+            gap: 24px;
+            animation: scroll 30s linear infinite;
+        }
+
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .image-scroll img {
+            width: 350px;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 16px;
+            flex-shrink: 0;
+        }
+
+        /* Introduction Section */
         .intro {
-            background: white;
+            padding: 120px 0;
+            background: var(--white);
         }
 
-        .intro-content {
-            max-width: 800px;
-            margin: 0 auto;
-            text-align: center;
+        .intro-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
         }
 
-        .intro p {
+        .intro-content h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            color: var(--dark);
+            margin-bottom: 24px;
+            line-height: 1.2;
+        }
+
+        .intro-content h2 span {
+            color: var(--primary);
+        }
+
+        .intro-content p {
             font-size: 1.1rem;
-            color: #555;
+            color: var(--gray);
             margin-bottom: 20px;
         }
 
-        .key-difference {
-            display: flex;
-            gap: 30px;
-            margin-top: 40px;
-            flex-wrap: wrap;
-            justify-content: center;
-        }
-
-        .difference-card {
-            flex: 1;
-            min-width: 280px;
-            max-width: 400px;
-            padding: 30px;
+        .intro-content .highlight-text {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--dark);
+            padding: 20px;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(16, 185, 129, 0.1) 100%);
             border-radius: 12px;
-            text-align: left;
+            border-left: 4px solid var(--primary);
+            margin-top: 30px;
         }
 
-        .difference-card.chatgpt {
-            background: #f0f4f8;
-            border-left: 4px solid #6b7280;
+        .intro-image {
+            position: relative;
         }
 
-        .difference-card.manus {
-            background: #e6f4ea;
-            border-left: 4px solid #22c55e;
-        }
-
-        .difference-card h3 {
-            font-size: 1.3rem;
-            margin-bottom: 10px;
-        }
-
-        .difference-card p {
-            font-size: 1rem;
-            margin-bottom: 0;
-        }
-
-        /* Comparison Table */
-        .comparison {
-            background: #f8f9fa;
-        }
-
-        .comparison-table {
+        .intro-image img {
             width: 100%;
-            border-collapse: collapse;
-            background: white;
-            border-radius: 12px;
+            border-radius: 24px;
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.15);
+        }
+
+        .intro-image::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            width: 200px;
+            height: 200px;
+            background: var(--gradient-3);
+            border-radius: 24px;
+            z-index: -1;
+            opacity: 0.5;
+        }
+
+        /* Comparison Cards */
+        .comparison-cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .comp-card {
+            padding: 40px;
+            border-radius: 24px;
+            transition: all 0.4s ease;
+            position: relative;
             overflow: hidden;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
         }
 
-        .comparison-table th,
-        .comparison-table td {
-            padding: 18px 20px;
-            text-align: left;
-            border-bottom: 1px solid #e5e7eb;
+        .comp-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            opacity: 0;
+            transition: opacity 0.4s ease;
         }
 
-        .comparison-table th {
-            background: #1a365d;
-            color: white;
+        .comp-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .comp-card.chatgpt {
+            background: var(--light);
+            border: 2px solid transparent;
+        }
+
+        .comp-card.chatgpt:hover {
+            border-color: var(--gray);
+        }
+
+        .comp-card.manus {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(16, 185, 129, 0.1) 100%);
+            border: 2px solid var(--primary);
+        }
+
+        .comp-card.manus:hover {
+            box-shadow: 0 20px 60px rgba(99, 102, 241, 0.3);
+        }
+
+        .comp-card-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 24px;
+        }
+
+        .comp-card.chatgpt .comp-card-icon {
+            background: var(--white);
+        }
+
+        .comp-card.manus .comp-card-icon {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .comp-card h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+            color: var(--dark);
+        }
+
+        .comp-card p {
+            color: var(--gray);
+            font-size: 1.05rem;
+        }
+
+        .comp-card .tag {
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-top: 20px;
+        }
+
+        .comp-card.chatgpt .tag {
+            background: var(--white);
+            color: var(--gray);
+        }
+
+        .comp-card.manus .tag {
+            background: var(--secondary);
+            color: var(--white);
+        }
+
+        /* Features Table Section */
+        .features {
+            padding: 120px 0;
+            background: var(--dark);
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .features::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.3) 0%, transparent 70%);
+            z-index: 0;
+        }
+
+        .features .container {
+            position: relative;
+            z-index: 1;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            margin-bottom: 16px;
+        }
+
+        .section-header p {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.7);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .feature-card {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 36px;
+            transition: all 0.4s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .feature-card .icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            background: var(--gradient-1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+        }
+
+        .feature-card h4 {
+            font-size: 1.2rem;
+            margin-bottom: 12px;
             font-weight: 600;
         }
 
-        .comparison-table tr:last-child td {
-            border-bottom: none;
+        .feature-card .comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid var(--glass-border);
         }
 
-        .comparison-table tr:hover {
-            background: #f8f9fa;
+        .feature-card .comparison div {
+            font-size: 0.85rem;
         }
 
-        .comparison-table td:first-child {
+        .feature-card .comparison .label {
             font-weight: 600;
-            color: #1a365d;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 6px;
+            opacity: 0.7;
+        }
+
+        .feature-card .comparison .chatgpt-val {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .feature-card .comparison .manus-val {
+            color: var(--secondary);
         }
 
         /* Challenges Section */
         .challenges {
-            background: white;
+            padding: 120px 0;
+            background: var(--white);
         }
 
-        .challenge-grid {
+        .challenges .section-header h2 {
+            color: var(--dark);
+        }
+
+        .challenges .section-header p {
+            color: var(--gray);
+        }
+
+        .challenge-cards {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            grid-template-columns: repeat(3, 1fr);
             gap: 30px;
         }
 
         .challenge-card {
-            background: #f8f9fa;
+            background: var(--white);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s ease;
+            border: 1px solid var(--light);
+        }
+
+        .challenge-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.15);
+        }
+
+        .challenge-card-image {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .challenge-card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .challenge-card:hover .challenge-card-image img {
+            transform: scale(1.1);
+        }
+
+        .challenge-card-image .number {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            width: 50px;
+            height: 50px;
+            background: var(--white);
             border-radius: 12px;
-            padding: 30px;
-            border-top: 4px solid #2d5a87;
-        }
-
-        .challenge-card h3 {
-            color: #1a365d;
-            font-size: 1.2rem;
-            margin-bottom: 15px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .challenge-card .number {
-            background: #2d5a87;
-            color: white;
-            width: 32px;
-            height: 32px;
-            border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .challenge-card-content {
+            padding: 30px;
+        }
+
+        .challenge-card-content h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.3rem;
+            color: var(--dark);
+            margin-bottom: 12px;
+        }
+
+        .challenge-card-content p {
+            color: var(--gray);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+
+        .solution-box {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(99, 102, 241, 0.1) 100%);
+            border-radius: 12px;
+            padding: 20px;
+            border-left: 4px solid var(--secondary);
+        }
+
+        .solution-box .label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--secondary);
+            margin-bottom: 8px;
+        }
+
+        .solution-box p {
+            margin: 0;
             font-size: 0.9rem;
-        }
-
-        .challenge-card p {
-            color: #555;
-            margin-bottom: 15px;
-        }
-
-        .challenge-card .solution {
-            background: #e6f4ea;
-            padding: 15px;
-            border-radius: 8px;
-            border-left: 3px solid #22c55e;
-        }
-
-        .challenge-card .solution strong {
-            color: #166534;
+            color: var(--dark);
         }
 
         /* Tests Section */
         .tests {
-            background: #f8f9fa;
+            padding: 120px 0;
+            background: linear-gradient(180deg, var(--light) 0%, var(--white) 100%);
+        }
+
+        .tests .section-header h2 {
+            color: var(--dark);
+        }
+
+        .tests .section-header p {
+            color: var(--gray);
         }
 
         .test-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 25px;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
         }
 
         .test-card {
-            background: white;
-            border-radius: 12px;
-            padding: 25px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+            background: var(--white);
+            border-radius: 20px;
+            padding: 32px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+            transition: all 0.4s ease;
+            border: 1px solid var(--light);
         }
 
-        .test-card h4 {
-            color: #1a365d;
-            margin-bottom: 12px;
+        .test-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .test-card-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .test-card-header .num {
+            width: 40px;
+            height: 40px;
+            background: var(--gradient-1);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: 700;
+        }
+
+        .test-card-header h4 {
             font-size: 1.1rem;
+            color: var(--dark);
         }
 
         .test-card .prompt {
-            background: #f0f4f8;
-            padding: 12px;
-            border-radius: 6px;
+            background: var(--light);
+            padding: 16px;
+            border-radius: 12px;
             font-size: 0.9rem;
-            color: #555;
-            margin-bottom: 15px;
+            color: var(--gray);
             font-style: italic;
+            margin-bottom: 20px;
+            border-left: 3px solid var(--primary);
         }
 
         .test-card .outcomes {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 10px;
+            gap: 16px;
         }
 
         .test-card .outcome {
-            padding: 10px;
-            border-radius: 6px;
+            padding: 16px;
+            border-radius: 12px;
             font-size: 0.85rem;
         }
 
+        .test-card .outcome .label {
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
         .test-card .outcome.chatgpt {
-            background: #f0f4f8;
+            background: var(--light);
+        }
+
+        .test-card .outcome.chatgpt .label {
+            color: var(--gray);
         }
 
         .test-card .outcome.manus {
-            background: #e6f4ea;
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.15) 0%, rgba(99, 102, 241, 0.15) 100%);
         }
 
-        .test-card .outcome strong {
-            display: block;
-            margin-bottom: 5px;
-            font-size: 0.75rem;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
+        .test-card .outcome.manus .label {
+            color: var(--secondary);
         }
 
-        /* Recommendation */
-        .recommendation {
-            background: linear-gradient(135deg, #1a365d 0%, #2d5a87 100%);
-            color: white;
+        /* CTA Section */
+        .cta {
+            padding: 120px 0;
+            background: var(--dark);
+            position: relative;
+            overflow: hidden;
         }
 
-        .recommendation h2 {
-            color: white;
+        .cta::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=1920&q=80') center/cover;
+            opacity: 0.15;
         }
 
-        .rec-content {
+        .cta::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.9) 0%, rgba(15, 23, 42, 0.95) 100%);
+        }
+
+        .cta .container {
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-content {
+            text-align: center;
+            color: var(--white);
             max-width: 800px;
             margin: 0 auto;
         }
 
-        .rec-content > p {
-            text-align: center;
-            font-size: 1.1rem;
+        .cta-content h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            margin-bottom: 24px;
+        }
+
+        .cta-content p {
+            font-size: 1.2rem;
             opacity: 0.9;
             margin-bottom: 40px;
         }
 
-        .rec-grid {
+        .rec-cards {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            grid-template-columns: 1fr 1fr;
             gap: 30px;
+            margin-top: 60px;
         }
 
         .rec-card {
-            background: rgba(255,255,255,0.1);
-            border-radius: 12px;
-            padding: 30px;
-            backdrop-filter: blur(10px);
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            padding: 40px;
+            text-align: left;
+            transition: all 0.4s ease;
+        }
+
+        .rec-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .rec-card .step {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: var(--gradient-1);
+            border-radius: 10px;
+            font-weight: 700;
+            margin-bottom: 20px;
         }
 
         .rec-card h3 {
-            font-size: 1.2rem;
-            margin-bottom: 15px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .rec-card h3 span {
-            background: rgba(255,255,255,0.2);
-            width: 30px;
-            height: 30px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.9rem;
+            font-size: 1.3rem;
+            margin-bottom: 12px;
         }
 
         .rec-card p {
-            opacity: 0.9;
-            font-size: 0.95rem;
+            font-size: 1rem;
+            opacity: 0.8;
+            margin: 0;
         }
 
-        /* Callout */
-        .callout {
-            background: rgba(255,255,255,0.15);
-            border-radius: 8px;
-            padding: 20px;
-            margin-top: 40px;
-            text-align: center;
-            font-size: 1.05rem;
+        .cta-callout {
+            background: rgba(16, 185, 129, 0.2);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            border-radius: 16px;
+            padding: 24px 40px;
+            margin-top: 50px;
+            font-size: 1.1rem;
         }
 
         /* Footer */
         footer {
-            background: #111827;
-            color: #9ca3af;
+            background: var(--dark-light);
+            color: var(--white);
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 30px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 30px;
+        }
+
+        .footer-logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--white);
+        }
+
+        .footer-bottom {
             text-align: center;
-            padding: 30px 20px;
+            color: rgba(255, 255, 255, 0.5);
             font-size: 0.9rem;
         }
 
-        footer a {
-            color: #60a5fa;
-            text-decoration: none;
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .intro-grid {
+                grid-template-columns: 1fr;
+                gap: 60px;
+            }
+
+            .feature-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .challenge-cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
         }
 
-        /* Responsive */
         @media (max-width: 768px) {
-            .hero h1 {
-                font-size: 2rem;
+            .nav-links {
+                display: none;
             }
 
-            .hero .subtitle {
-                font-size: 1.1rem;
+            .comparison-cards {
+                grid-template-columns: 1fr;
             }
 
-            section {
-                padding: 40px 0;
+            .feature-grid {
+                grid-template-columns: 1fr;
             }
 
-            .comparison-table {
-                font-size: 0.9rem;
+            .challenge-cards {
+                grid-template-columns: 1fr;
             }
 
-            .comparison-table th,
-            .comparison-table td {
-                padding: 12px 10px;
+            .test-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .rec-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
             }
 
             .test-card .outcomes {
@@ -387,201 +1117,357 @@
     </style>
 </head>
 <body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="container">
+            <a href="#" class="logo">Franco Mobile Homes</a>
+            <ul class="nav-links">
+                <li><a href="#intro">About</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#challenges">Solutions</a></li>
+                <li><a href="#tests">Tests</a></li>
+                <li><a href="#cta">Get Started</a></li>
+            </ul>
+        </div>
+    </nav>
+
     <!-- Hero Section -->
     <header class="hero">
-        <div class="container">
-            <h1>Unlocking Growth for Franco Mobile Homes</h1>
-            <p class="subtitle">A Comparative Analysis of Manus and ChatGPT: Moving from Advice to Action</p>
-            <p class="meta">Prepared for Franco Perez | January 2026 | By Manus AI</p>
+        <div class="hero-bg">
+            <img src="https://images.unsplash.com/photo-1558036117-15d82a90b9b1?w=1920&q=80" alt="Mobile Home Community">
+        </div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span class="dot"></span>
+                AI-Powered Business Analysis
+            </div>
+            <h1>Unlocking Growth for <span class="highlight">Franco Mobile Homes</span></h1>
+            <p class="hero-subtitle">A comprehensive comparison of Manus and ChatGPT tailored for your San Jose mobile home business. Move from advice to action.</p>
+            <div class="hero-cta">
+                <a href="#features" class="btn btn-primary">Explore Analysis</a>
+                <a href="#tests" class="btn btn-secondary">View Tests</a>
+            </div>
+        </div>
+        <div class="hero-scroll">
+            <a href="#image-strip">
+                <div class="scroll-icon"></div>
+                Scroll to explore
+            </a>
         </div>
     </header>
 
-    <!-- Introduction -->
-    <section class="intro">
-        <div class="container">
-            <div class="intro-content">
-                <h2>Beyond Chatbots, Towards Action</h2>
-                <p>You currently leverage ChatGPT for brainstorming and drafting, which are excellent use cases for a conversational AI. However, your primary challenges&mdash;finding sellers consistently, lacking a lead follow-up process, and training an inexperienced team&mdash;require more than just suggestions.</p>
-                <p><strong>They require action and automation.</strong></p>
+    <!-- Image Strip -->
+    <section class="image-strip" id="image-strip">
+        <h3>San Jose Mobile Home Communities</h3>
+        <div class="image-scroll">
+            <img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=700&q=80" alt="Mobile Home 1">
+            <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=700&q=80" alt="Mobile Home 2">
+            <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=700&q=80" alt="Mobile Home 3">
+            <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=700&q=80" alt="Mobile Home 4">
+            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=700&q=80" alt="Mobile Home 5">
+            <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=700&q=80" alt="Mobile Home 6">
+            <!-- Duplicate for infinite scroll -->
+            <img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=700&q=80" alt="Mobile Home 1">
+            <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=700&q=80" alt="Mobile Home 2">
+            <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=700&q=80" alt="Mobile Home 3">
+            <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=700&q=80" alt="Mobile Home 4">
+            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=700&q=80" alt="Mobile Home 5">
+            <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=700&q=80" alt="Mobile Home 6">
+        </div>
+    </section>
 
-                <div class="key-difference">
-                    <div class="difference-card chatgpt">
-                        <h3>ChatGPT</h3>
-                        <p>An <strong>advisory tool</strong> that provides information and drafts content. You tell it <em>what you want to do</em>.</p>
+    <!-- Introduction Section -->
+    <section class="intro" id="intro">
+        <div class="container">
+            <div class="intro-grid">
+                <div class="intro-content fade-in-left">
+                    <h2>Beyond Chatbots, <span>Towards Action</span></h2>
+                    <p>You currently leverage ChatGPT for brainstorming and drafting, which are excellent use cases for a conversational AI.</p>
+                    <p>However, your primary challenges—finding sellers consistently, lacking a lead follow-up process, and training an inexperienced team—require more than just suggestions.</p>
+                    <div class="highlight-text">
+                        They require <strong>action</strong> and <strong>automation</strong>. This is the fundamental difference between ChatGPT and Manus.
                     </div>
-                    <div class="difference-card manus">
-                        <h3>Manus</h3>
-                        <p>An <strong>action-oriented agent</strong> that executes complex tasks, automates workflows, and delivers finished products. You tell it <em>what you want to have done</em>.</p>
+                </div>
+                <div class="intro-image fade-in-right">
+                    <img src="https://images.unsplash.com/photo-1600573472550-8090b5e0745e?w=800&q=80" alt="San Jose Mobile Home Community">
+                </div>
+            </div>
+
+            <div class="comparison-cards">
+                <div class="comp-card chatgpt fade-in">
+                    <div class="comp-card-icon">💬</div>
+                    <h3>ChatGPT</h3>
+                    <p>An <strong>advisory tool</strong> that provides information and drafts content. You tell it what you want to do.</p>
+                    <span class="tag">Advisory</span>
+                </div>
+                <div class="comp-card manus fade-in">
+                    <div class="comp-card-icon">⚡</div>
+                    <h3>Manus</h3>
+                    <p>An <strong>action-oriented agent</strong> that executes complex tasks, automates workflows, and delivers finished products.</p>
+                    <span class="tag">Action-Oriented</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2>Core Differentiators</h2>
+                <p>Understanding why businesses are adopting action-oriented AI agents</p>
+            </div>
+            <div class="feature-grid">
+                <div class="feature-card fade-in">
+                    <div class="icon">🎯</div>
+                    <h4>Core Function</h4>
+                    <div class="comparison">
+                        <div>
+                            <div class="label">ChatGPT</div>
+                            <div class="chatgpt-val">Provides answers and suggestions</div>
+                        </div>
+                        <div>
+                            <div class="label">Manus</div>
+                            <div class="manus-val">Plans and executes multi-step tasks autonomously</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="icon">🖥️</div>
+                    <h4>Environment</h4>
+                    <div class="comparison">
+                        <div>
+                            <div class="label">ChatGPT</div>
+                            <div class="chatgpt-val">Conversational window</div>
+                        </div>
+                        <div>
+                            <div class="label">Manus</div>
+                            <div class="manus-val">Sandboxed cloud with file system, terminal & browser</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="icon">🔍</div>
+                    <h4>Research</h4>
+                    <div class="comparison">
+                        <div>
+                            <div class="label">ChatGPT</div>
+                            <div class="chatgpt-val">Summarizes existing knowledge</div>
+                        </div>
+                        <div>
+                            <div class="label">Manus</div>
+                            <div class="manus-val">Real-time research across 100+ sources</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="icon">⚙️</div>
+                    <h4>Automation</h4>
+                    <div class="comparison">
+                        <div>
+                            <div class="label">ChatGPT</div>
+                            <div class="chatgpt-val">Explains how to automate</div>
+                        </div>
+                        <div>
+                            <div class="label">Manus</div>
+                            <div class="manus-val">Builds and runs the automation</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="icon">📦</div>
+                    <h4>Deliverables</h4>
+                    <div class="comparison">
+                        <div>
+                            <div class="label">ChatGPT</div>
+                            <div class="chatgpt-val">Drafts and code snippets</div>
+                        </div>
+                        <div>
+                            <div class="label">Manus</div>
+                            <div class="manus-val">Complete, production-ready products</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="icon">🧠</div>
+                    <h4>Context</h4>
+                    <div class="comparison">
+                        <div>
+                            <div class="label">ChatGPT</div>
+                            <div class="chatgpt-val">Current conversation window</div>
+                        </div>
+                        <div>
+                            <div class="label">Manus</div>
+                            <div class="manus-val">Persistent file system, hundreds of files</div>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Comparison Table -->
-    <section class="comparison">
+    <!-- Challenges Section -->
+    <section class="challenges" id="challenges">
         <div class="container">
-            <h2>Core Differentiators</h2>
-            <table class="comparison-table">
-                <thead>
-                    <tr>
-                        <th>Feature</th>
-                        <th>ChatGPT</th>
-                        <th>Manus</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>Core Function</td>
-                        <td>Provides answers and suggestions</td>
-                        <td>Plans and executes multi-step tasks autonomously</td>
-                    </tr>
-                    <tr>
-                        <td>Environment</td>
-                        <td>Operates in a conversational window</td>
-                        <td>Works within a sandboxed cloud environment with file system, terminal, and web browser</td>
-                    </tr>
-                    <tr>
-                        <td>Research</td>
-                        <td>Summarizes its existing knowledge</td>
-                        <td>Conducts deep, real-time research across over 100 sources simultaneously</td>
-                    </tr>
-                    <tr>
-                        <td>Automation</td>
-                        <td>Can explain how to automate a task</td>
-                        <td>Can actually build and run the automation workflow</td>
-                    </tr>
-                    <tr>
-                        <td>Deliverables</td>
-                        <td>Provides drafts and code snippets to assemble</td>
-                        <td>Delivers complete, production-ready products (e.g., full reports, deployed websites)</td>
-                    </tr>
-                    <tr>
-                        <td>Context</td>
-                        <td>Relies on the current conversation window</td>
-                        <td>Maintains context through a persistent file system, allowing it to work with hundreds of files</td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-    </section>
-
-    <!-- Business Challenges -->
-    <section class="challenges">
-        <div class="container">
-            <h2>Solving Your Biggest Business Challenges</h2>
-            <div class="challenge-grid">
-                <div class="challenge-card">
-                    <h3><span class="number">1</span> Finding More Sellers Consistently</h3>
-                    <p>Your current reliance on postcards and signs is effective but passive. To increase volume, you need a proactive lead generation engine.</p>
-                    <div class="solution">
-                        <strong>Manus Solution:</strong> Functions as an automated research analyst, continuously scanning public records, real estate listings (Zillow, MLS), and local news for indicators of motivated sellers. Outputs a structured database of potential leads.
+            <div class="section-header fade-in">
+                <h2>Solving Your Biggest Challenges</h2>
+                <p>Practical solutions tailored to Franco Mobile Homes' specific pain points</p>
+            </div>
+            <div class="challenge-cards">
+                <div class="challenge-card fade-in">
+                    <div class="challenge-card-image">
+                        <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=600&q=80" alt="Finding Sellers">
+                        <span class="number">1</span>
+                    </div>
+                    <div class="challenge-card-content">
+                        <h3>Finding More Sellers Consistently</h3>
+                        <p>Your reliance on postcards and signs is effective but passive. You need a proactive lead generation engine.</p>
+                        <div class="solution-box">
+                            <div class="label">Manus Solution</div>
+                            <p>Functions as an automated research analyst, continuously scanning public records, Zillow, MLS, and local news for motivated sellers. Outputs a structured database of leads.</p>
+                        </div>
                     </div>
                 </div>
-                <div class="challenge-card">
-                    <h3><span class="number">2</span> Lack of CRM and Follow-Up Process</h3>
-                    <p>This is a critical operational gap that leads to lost revenue. Deals are falling through the cracks without proper tracking.</p>
-                    <div class="solution">
-                        <strong>Manus Solution:</strong> Conducts deep CRM analysis with current pricing, or builds a custom lead tracking system using Google Sheets with automated reminders and follow-up scripts for calls, texts, and emails.
+                <div class="challenge-card fade-in">
+                    <div class="challenge-card-image">
+                        <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=600&q=80" alt="CRM System">
+                        <span class="number">2</span>
+                    </div>
+                    <div class="challenge-card-content">
+                        <h3>Lack of CRM and Follow-Up Process</h3>
+                        <p>A critical operational gap that leads to lost revenue. Deals are falling through the cracks.</p>
+                        <div class="solution-box">
+                            <div class="label">Manus Solution</div>
+                            <p>Conducts deep CRM analysis with current pricing, or builds a custom lead tracking system using Google Sheets with automated reminders and follow-up scripts.</p>
+                        </div>
                     </div>
                 </div>
-                <div class="challenge-card">
-                    <h3><span class="number">3</span> Training an Inexperienced Team</h3>
-                    <p>Onboarding and training require significant time and consistent materials, which are hard to create and maintain.</p>
-                    <div class="solution">
-                        <strong>Manus Solution:</strong> Creates a complete, professionally formatted onboarding manual including company mission, sales process, lead handling procedures, objection scripts, and FAQs specific to the San Jose mobile home market.
+                <div class="challenge-card fade-in">
+                    <div class="challenge-card-image">
+                        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=600&q=80" alt="Team Training">
+                        <span class="number">3</span>
+                    </div>
+                    <div class="challenge-card-content">
+                        <h3>Training an Inexperienced Team</h3>
+                        <p>Onboarding requires significant time and consistent materials that are hard to create and maintain.</p>
+                        <div class="solution-box">
+                            <div class="label">Manus Solution</div>
+                            <p>Creates a complete, professionally formatted onboarding manual with company mission, sales process, scripts, and FAQs specific to the San Jose market.</p>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Actionable Tests -->
-    <section class="tests">
+    <!-- Tests Section -->
+    <section class="tests" id="tests">
         <div class="container">
-            <h2>Six Actionable Tests to Prove the Value</h2>
+            <div class="section-header fade-in">
+                <h2>Six Actionable Tests</h2>
+                <p>Run these tests on both platforms to see the difference firsthand</p>
+            </div>
             <div class="test-grid">
-                <div class="test-card">
-                    <h4>1. Seller Lead Research</h4>
+                <div class="test-card fade-in">
+                    <div class="test-card-header">
+                        <span class="num">1</span>
+                        <h4>Seller Lead Research</h4>
+                    </div>
                     <div class="prompt">"Research and compile a list of potential mobile home sellers in Santa Clara County..."</div>
                     <div class="outcomes">
                         <div class="outcome chatgpt">
-                            <strong>ChatGPT</strong>
+                            <div class="label">ChatGPT</div>
                             A list of general strategies and places to look
                         </div>
                         <div class="outcome manus">
-                            <strong>Manus</strong>
-                            A compiled list of potential leads with addresses and owner information
+                            <div class="label">Manus</div>
+                            Compiled list of leads with addresses and owner info
                         </div>
                     </div>
                 </div>
-                <div class="test-card">
-                    <h4>2. CRM Selection</h4>
+                <div class="test-card fade-in">
+                    <div class="test-card-header">
+                        <span class="num">2</span>
+                        <h4>CRM Selection</h4>
+                    </div>
                     <div class="prompt">"Compare the top 5 CRM options for a small real estate team..."</div>
                     <div class="outcomes">
                         <div class="outcome chatgpt">
-                            <strong>ChatGPT</strong>
-                            An overview of popular CRMs with general features
+                            <div class="label">ChatGPT</div>
+                            Overview of popular CRMs with general features
                         </div>
                         <div class="outcome manus">
-                            <strong>Manus</strong>
-                            Detailed comparison table with current pricing and implementation plan
+                            <div class="label">Manus</div>
+                            Detailed comparison with pricing and implementation plan
                         </div>
                     </div>
                 </div>
-                <div class="test-card">
-                    <h4>3. Market Analysis</h4>
+                <div class="test-card fade-in">
+                    <div class="test-card-header">
+                        <span class="num">3</span>
+                        <h4>Market Analysis</h4>
+                    </div>
                     <div class="prompt">"Create a market analysis of mobile home values in San Jose..."</div>
                     <div class="outcomes">
                         <div class="outcome chatgpt">
-                            <strong>ChatGPT</strong>
-                            Summary of general market trends from training data
+                            <div class="label">ChatGPT</div>
+                            Summary of general market trends
                         </div>
                         <div class="outcome manus">
-                            <strong>Manus</strong>
+                            <div class="label">Manus</div>
                             Comprehensive report with charts and real-time data
                         </div>
                     </div>
                 </div>
-                <div class="test-card">
-                    <h4>4. Team Training Manual</h4>
+                <div class="test-card fade-in">
+                    <div class="test-card-header">
+                        <span class="num">4</span>
+                        <h4>Team Training Manual</h4>
+                    </div>
                     <div class="prompt">"Create a complete onboarding manual for new team members..."</div>
                     <div class="outcomes">
                         <div class="outcome chatgpt">
-                            <strong>ChatGPT</strong>
-                            An outline and drafted sections of a generic manual
+                            <div class="label">ChatGPT</div>
+                            Outline and drafted sections of a generic manual
                         </div>
                         <div class="outcome manus">
-                            <strong>Manus</strong>
-                            Complete, professionally formatted manual customized to your business
+                            <div class="label">Manus</div>
+                            Complete, formatted manual customized to your business
                         </div>
                     </div>
                 </div>
-                <div class="test-card">
-                    <h4>5. Marketing Campaign</h4>
+                <div class="test-card fade-in">
+                    <div class="test-card-header">
+                        <span class="num">5</span>
+                        <h4>Marketing Campaign</h4>
+                    </div>
                     <div class="prompt">"Create a direct mail postcard campaign targeting mobile home owners..."</div>
                     <div class="outcomes">
                         <div class="outcome chatgpt">
-                            <strong>ChatGPT</strong>
-                            Several good copy ideas and general design advice
+                            <div class="label">ChatGPT</div>
+                            Copy ideas and general design advice
                         </div>
                         <div class="outcome manus">
-                            <strong>Manus</strong>
-                            Full campaign brief with copy variations and mailing strategy
+                            <div class="label">Manus</div>
+                            Full campaign brief with variations and strategy
                         </div>
                     </div>
                 </div>
-                <div class="test-card">
-                    <h4>6. Follow-Up Workflow</h4>
-                    <div class="prompt">"Design an automated lead follow-up system for mobile home seller leads..."</div>
+                <div class="test-card fade-in">
+                    <div class="test-card-header">
+                        <span class="num">6</span>
+                        <h4>Follow-Up Workflow</h4>
+                    </div>
+                    <div class="prompt">"Design an automated lead follow-up system for seller leads..."</div>
                     <div class="outcomes">
                         <div class="outcome chatgpt">
-                            <strong>ChatGPT</strong>
-                            A description of a typical follow-up process
+                            <div class="label">ChatGPT</div>
+                            Description of a typical follow-up process
                         </div>
                         <div class="outcome manus">
-                            <strong>Manus</strong>
-                            Complete documented workflow with scripts for each touchpoint
+                            <div class="label">Manus</div>
+                            Complete workflow with scripts for each touchpoint
                         </div>
                     </div>
                 </div>
@@ -589,23 +1475,25 @@
         </div>
     </section>
 
-    <!-- Recommendation -->
-    <section class="recommendation">
+    <!-- CTA Section -->
+    <section class="cta" id="cta">
         <div class="container">
-            <h2>Conclusion &amp; Recommendation</h2>
-            <div class="rec-content">
+            <div class="cta-content fade-in">
+                <h2>Our Recommendation</h2>
                 <p>For a business at your stage of growth, the path to increased volume and profitability lies in systemization and automation. We recommend a <strong>dual-tool approach</strong>:</p>
-                <div class="rec-grid">
+                <div class="rec-cards">
                     <div class="rec-card">
-                        <h3><span>1</span> Continue Using ChatGPT</h3>
-                        <p>For what it does best: quick questions, brainstorming, and initial drafts. Its conversational nature is perfect for the 10+ times a day you need a creative partner.</p>
+                        <span class="step">1</span>
+                        <h3>Continue Using ChatGPT</h3>
+                        <p>For quick questions, brainstorming, and initial drafts. Its conversational nature is perfect for the 10+ times a day you need a creative partner.</p>
                     </div>
                     <div class="rec-card">
-                        <h3><span>2</span> Adopt Manus for Execution</h3>
-                        <p>Use Manus to build your lead generation engine, create your team's operational playbook, analyze market data, and automate your follow-up processes.</p>
+                        <span class="step">2</span>
+                        <h3>Adopt Manus for Execution</h3>
+                        <p>Build your lead generation engine, create operational playbooks, analyze market data, and automate follow-up processes.</p>
                     </div>
                 </div>
-                <div class="callout">
+                <div class="cta-callout">
                     By running the tests outlined above, you will see firsthand the difference between receiving advice and achieving a finished result.
                 </div>
             </div>
@@ -615,9 +1503,66 @@
     <!-- Footer -->
     <footer>
         <div class="container">
-            <p>Report prepared by Manus AI for Franco Mobile Homes | January 2026</p>
-            <p style="margin-top: 10px;">References: Franco Mobile Homes, Keel Team Real Estate Investments, Motivated Leads</p>
+            <div class="footer-content">
+                <div class="footer-logo">Franco Mobile Homes</div>
+                <div class="footer-links">
+                    <a href="#intro">About</a>
+                    <a href="#features">Features</a>
+                    <a href="#challenges">Solutions</a>
+                    <a href="#tests">Tests</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>Report prepared by Manus AI for Franco Mobile Homes | January 2026</p>
+                <p style="margin-top: 8px;">San Jose, California | Affordable Housing Solutions</p>
+            </div>
         </div>
     </footer>
+
+    <script>
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all fade-in elements
+        document.querySelectorAll('.fade-in, .fade-in-left, .fade-in-right').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
 </body>
 </html>
