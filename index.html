@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Franco Mobile Homes | Manus vs ChatGPT Analysis</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f8f9fa;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #1a365d 0%, #2d5a87 100%);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .hero .subtitle {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+
+        .hero .meta {
+            font-size: 0.95rem;
+            opacity: 0.8;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 60px 0;
+        }
+
+        section h2 {
+            font-size: 2rem;
+            color: #1a365d;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        /* Introduction */
+        .intro {
+            background: white;
+        }
+
+        .intro-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .intro p {
+            font-size: 1.1rem;
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        .key-difference {
+            display: flex;
+            gap: 30px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .difference-card {
+            flex: 1;
+            min-width: 280px;
+            max-width: 400px;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: left;
+        }
+
+        .difference-card.chatgpt {
+            background: #f0f4f8;
+            border-left: 4px solid #6b7280;
+        }
+
+        .difference-card.manus {
+            background: #e6f4ea;
+            border-left: 4px solid #22c55e;
+        }
+
+        .difference-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+        .difference-card p {
+            font-size: 1rem;
+            margin-bottom: 0;
+        }
+
+        /* Comparison Table */
+        .comparison {
+            background: #f8f9fa;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            padding: 18px 20px;
+            text-align: left;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .comparison-table th {
+            background: #1a365d;
+            color: white;
+            font-weight: 600;
+        }
+
+        .comparison-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .comparison-table tr:hover {
+            background: #f8f9fa;
+        }
+
+        .comparison-table td:first-child {
+            font-weight: 600;
+            color: #1a365d;
+        }
+
+        /* Challenges Section */
+        .challenges {
+            background: white;
+        }
+
+        .challenge-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .challenge-card {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 30px;
+            border-top: 4px solid #2d5a87;
+        }
+
+        .challenge-card h3 {
+            color: #1a365d;
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .challenge-card .number {
+            background: #2d5a87;
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+        }
+
+        .challenge-card p {
+            color: #555;
+            margin-bottom: 15px;
+        }
+
+        .challenge-card .solution {
+            background: #e6f4ea;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 3px solid #22c55e;
+        }
+
+        .challenge-card .solution strong {
+            color: #166534;
+        }
+
+        /* Tests Section */
+        .tests {
+            background: #f8f9fa;
+        }
+
+        .test-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+        }
+
+        .test-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+        }
+
+        .test-card h4 {
+            color: #1a365d;
+            margin-bottom: 12px;
+            font-size: 1.1rem;
+        }
+
+        .test-card .prompt {
+            background: #f0f4f8;
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            color: #555;
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+
+        .test-card .outcomes {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .test-card .outcome {
+            padding: 10px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+        }
+
+        .test-card .outcome.chatgpt {
+            background: #f0f4f8;
+        }
+
+        .test-card .outcome.manus {
+            background: #e6f4ea;
+        }
+
+        .test-card .outcome strong {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Recommendation */
+        .recommendation {
+            background: linear-gradient(135deg, #1a365d 0%, #2d5a87 100%);
+            color: white;
+        }
+
+        .recommendation h2 {
+            color: white;
+        }
+
+        .rec-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .rec-content > p {
+            text-align: center;
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: 40px;
+        }
+
+        .rec-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .rec-card {
+            background: rgba(255,255,255,0.1);
+            border-radius: 12px;
+            padding: 30px;
+            backdrop-filter: blur(10px);
+        }
+
+        .rec-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .rec-card h3 span {
+            background: rgba(255,255,255,0.2);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+        }
+
+        .rec-card p {
+            opacity: 0.9;
+            font-size: 0.95rem;
+        }
+
+        /* Callout */
+        .callout {
+            background: rgba(255,255,255,0.15);
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 40px;
+            text-align: center;
+            font-size: 1.05rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #111827;
+            color: #9ca3af;
+            text-align: center;
+            padding: 30px 20px;
+            font-size: 0.9rem;
+        }
+
+        footer a {
+            color: #60a5fa;
+            text-decoration: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero .subtitle {
+                font-size: 1.1rem;
+            }
+
+            section {
+                padding: 40px 0;
+            }
+
+            .comparison-table {
+                font-size: 0.9rem;
+            }
+
+            .comparison-table th,
+            .comparison-table td {
+                padding: 12px 10px;
+            }
+
+            .test-card .outcomes {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="container">
+            <h1>Unlocking Growth for Franco Mobile Homes</h1>
+            <p class="subtitle">A Comparative Analysis of Manus and ChatGPT: Moving from Advice to Action</p>
+            <p class="meta">Prepared for Franco Perez | January 2026 | By Manus AI</p>
+        </div>
+    </header>
+
+    <!-- Introduction -->
+    <section class="intro">
+        <div class="container">
+            <div class="intro-content">
+                <h2>Beyond Chatbots, Towards Action</h2>
+                <p>You currently leverage ChatGPT for brainstorming and drafting, which are excellent use cases for a conversational AI. However, your primary challenges&mdash;finding sellers consistently, lacking a lead follow-up process, and training an inexperienced team&mdash;require more than just suggestions.</p>
+                <p><strong>They require action and automation.</strong></p>
+
+                <div class="key-difference">
+                    <div class="difference-card chatgpt">
+                        <h3>ChatGPT</h3>
+                        <p>An <strong>advisory tool</strong> that provides information and drafts content. You tell it <em>what you want to do</em>.</p>
+                    </div>
+                    <div class="difference-card manus">
+                        <h3>Manus</h3>
+                        <p>An <strong>action-oriented agent</strong> that executes complex tasks, automates workflows, and delivers finished products. You tell it <em>what you want to have done</em>.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comparison Table -->
+    <section class="comparison">
+        <div class="container">
+            <h2>Core Differentiators</h2>
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Feature</th>
+                        <th>ChatGPT</th>
+                        <th>Manus</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Core Function</td>
+                        <td>Provides answers and suggestions</td>
+                        <td>Plans and executes multi-step tasks autonomously</td>
+                    </tr>
+                    <tr>
+                        <td>Environment</td>
+                        <td>Operates in a conversational window</td>
+                        <td>Works within a sandboxed cloud environment with file system, terminal, and web browser</td>
+                    </tr>
+                    <tr>
+                        <td>Research</td>
+                        <td>Summarizes its existing knowledge</td>
+                        <td>Conducts deep, real-time research across over 100 sources simultaneously</td>
+                    </tr>
+                    <tr>
+                        <td>Automation</td>
+                        <td>Can explain how to automate a task</td>
+                        <td>Can actually build and run the automation workflow</td>
+                    </tr>
+                    <tr>
+                        <td>Deliverables</td>
+                        <td>Provides drafts and code snippets to assemble</td>
+                        <td>Delivers complete, production-ready products (e.g., full reports, deployed websites)</td>
+                    </tr>
+                    <tr>
+                        <td>Context</td>
+                        <td>Relies on the current conversation window</td>
+                        <td>Maintains context through a persistent file system, allowing it to work with hundreds of files</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Business Challenges -->
+    <section class="challenges">
+        <div class="container">
+            <h2>Solving Your Biggest Business Challenges</h2>
+            <div class="challenge-grid">
+                <div class="challenge-card">
+                    <h3><span class="number">1</span> Finding More Sellers Consistently</h3>
+                    <p>Your current reliance on postcards and signs is effective but passive. To increase volume, you need a proactive lead generation engine.</p>
+                    <div class="solution">
+                        <strong>Manus Solution:</strong> Functions as an automated research analyst, continuously scanning public records, real estate listings (Zillow, MLS), and local news for indicators of motivated sellers. Outputs a structured database of potential leads.
+                    </div>
+                </div>
+                <div class="challenge-card">
+                    <h3><span class="number">2</span> Lack of CRM and Follow-Up Process</h3>
+                    <p>This is a critical operational gap that leads to lost revenue. Deals are falling through the cracks without proper tracking.</p>
+                    <div class="solution">
+                        <strong>Manus Solution:</strong> Conducts deep CRM analysis with current pricing, or builds a custom lead tracking system using Google Sheets with automated reminders and follow-up scripts for calls, texts, and emails.
+                    </div>
+                </div>
+                <div class="challenge-card">
+                    <h3><span class="number">3</span> Training an Inexperienced Team</h3>
+                    <p>Onboarding and training require significant time and consistent materials, which are hard to create and maintain.</p>
+                    <div class="solution">
+                        <strong>Manus Solution:</strong> Creates a complete, professionally formatted onboarding manual including company mission, sales process, lead handling procedures, objection scripts, and FAQs specific to the San Jose mobile home market.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Actionable Tests -->
+    <section class="tests">
+        <div class="container">
+            <h2>Six Actionable Tests to Prove the Value</h2>
+            <div class="test-grid">
+                <div class="test-card">
+                    <h4>1. Seller Lead Research</h4>
+                    <div class="prompt">"Research and compile a list of potential mobile home sellers in Santa Clara County..."</div>
+                    <div class="outcomes">
+                        <div class="outcome chatgpt">
+                            <strong>ChatGPT</strong>
+                            A list of general strategies and places to look
+                        </div>
+                        <div class="outcome manus">
+                            <strong>Manus</strong>
+                            A compiled list of potential leads with addresses and owner information
+                        </div>
+                    </div>
+                </div>
+                <div class="test-card">
+                    <h4>2. CRM Selection</h4>
+                    <div class="prompt">"Compare the top 5 CRM options for a small real estate team..."</div>
+                    <div class="outcomes">
+                        <div class="outcome chatgpt">
+                            <strong>ChatGPT</strong>
+                            An overview of popular CRMs with general features
+                        </div>
+                        <div class="outcome manus">
+                            <strong>Manus</strong>
+                            Detailed comparison table with current pricing and implementation plan
+                        </div>
+                    </div>
+                </div>
+                <div class="test-card">
+                    <h4>3. Market Analysis</h4>
+                    <div class="prompt">"Create a market analysis of mobile home values in San Jose..."</div>
+                    <div class="outcomes">
+                        <div class="outcome chatgpt">
+                            <strong>ChatGPT</strong>
+                            Summary of general market trends from training data
+                        </div>
+                        <div class="outcome manus">
+                            <strong>Manus</strong>
+                            Comprehensive report with charts and real-time data
+                        </div>
+                    </div>
+                </div>
+                <div class="test-card">
+                    <h4>4. Team Training Manual</h4>
+                    <div class="prompt">"Create a complete onboarding manual for new team members..."</div>
+                    <div class="outcomes">
+                        <div class="outcome chatgpt">
+                            <strong>ChatGPT</strong>
+                            An outline and drafted sections of a generic manual
+                        </div>
+                        <div class="outcome manus">
+                            <strong>Manus</strong>
+                            Complete, professionally formatted manual customized to your business
+                        </div>
+                    </div>
+                </div>
+                <div class="test-card">
+                    <h4>5. Marketing Campaign</h4>
+                    <div class="prompt">"Create a direct mail postcard campaign targeting mobile home owners..."</div>
+                    <div class="outcomes">
+                        <div class="outcome chatgpt">
+                            <strong>ChatGPT</strong>
+                            Several good copy ideas and general design advice
+                        </div>
+                        <div class="outcome manus">
+                            <strong>Manus</strong>
+                            Full campaign brief with copy variations and mailing strategy
+                        </div>
+                    </div>
+                </div>
+                <div class="test-card">
+                    <h4>6. Follow-Up Workflow</h4>
+                    <div class="prompt">"Design an automated lead follow-up system for mobile home seller leads..."</div>
+                    <div class="outcomes">
+                        <div class="outcome chatgpt">
+                            <strong>ChatGPT</strong>
+                            A description of a typical follow-up process
+                        </div>
+                        <div class="outcome manus">
+                            <strong>Manus</strong>
+                            Complete documented workflow with scripts for each touchpoint
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recommendation -->
+    <section class="recommendation">
+        <div class="container">
+            <h2>Conclusion &amp; Recommendation</h2>
+            <div class="rec-content">
+                <p>For a business at your stage of growth, the path to increased volume and profitability lies in systemization and automation. We recommend a <strong>dual-tool approach</strong>:</p>
+                <div class="rec-grid">
+                    <div class="rec-card">
+                        <h3><span>1</span> Continue Using ChatGPT</h3>
+                        <p>For what it does best: quick questions, brainstorming, and initial drafts. Its conversational nature is perfect for the 10+ times a day you need a creative partner.</p>
+                    </div>
+                    <div class="rec-card">
+                        <h3><span>2</span> Adopt Manus for Execution</h3>
+                        <p>Use Manus to build your lead generation engine, create your team's operational playbook, analyze market data, and automate your follow-up processes.</p>
+                    </div>
+                </div>
+                <div class="callout">
+                    By running the tests outlined above, you will see firsthand the difference between receiving advice and achieving a finished result.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>Report prepared by Manus AI for Franco Mobile Homes | January 2026</p>
+            <p style="margin-top: 10px;">References: Franco Mobile Homes, Keel Team Real Estate Investments, Motivated Leads</p>
+        </div>
+    </footer>
+</body>
+</html>
